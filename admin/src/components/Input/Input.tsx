@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { Combobox, ComboboxOption, Field, Flex, Typography } from '@strapi/design-system';
@@ -26,6 +26,17 @@ const Input = forwardRef<HTMLInputElement, TProps>((props, forwardedRef) => {
   } = props;
 
   const { formatMessage } = useIntl();
+  const currentValue = typeof value === 'string' ? value : '';
+
+  // The Combobox does not render its options while the input is empty when there
+  // are more than 100 of them, so it cannot derive the label of the selected value.
+  // Keep the input text in sync with the selected country ourselves.
+  const getCountryName = (code: string) => countries.find((c) => c.code === code)?.name ?? '';
+  const [textValue, setTextValue] = useState(() => getCountryName(currentValue));
+
+  useEffect(() => {
+    setTextValue(getCountryName(currentValue));
+  }, [currentValue]);
 
   // Helper function to handle the onChange event
   const handleOnChange = (option: string) => {
@@ -42,17 +53,20 @@ const Input = forwardRef<HTMLInputElement, TProps>((props, forwardedRef) => {
       <Field.Label action={labelAction}>{label}</Field.Label>
 
       <Combobox
+        ref={forwardedRef}
         aria-label={formatMessage({
           id: getTranslation('form.label'),
           defaultMessage: 'Country select',
         })}
         disabled={disabled}
-        value={value}
+        value={currentValue}
+        textValue={textValue}
+        onTextValueChange={setTextValue}
         placeholder={placeholder}
         required={required}
         onChange={handleOnChange}
         autocomplete={{ type: 'list', filter: 'contains' }}
-        startIcon={<CountryIcon code={value} />}
+        startIcon={<CountryIcon code={currentValue} />}
       >
         {countries.map((country) => (
           <ComboboxOption key={country.name} value={country.code} textValue={country.name}>
