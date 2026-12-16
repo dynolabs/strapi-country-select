@@ -1,5 +1,5 @@
 <p align="center">
-     <img src="./docs/screenshots/strapi-country-select.png" alt="Country Select" width="100">
+     <img src="https://raw.githubusercontent.com/dovespire/strapi-country-select/main/docs/screenshots/strapi-country-select.png" alt="Country Select" width="100">
 </p>
 
 <h1 align="center">
@@ -35,11 +35,11 @@ yarn add strapi-country-select
 
 After installation you will find the `Country Select` at the custom fields section of the content-type builder.
 
-![strapi country select](./docs/screenshots/screenshot-1.png)
+![strapi country select](https://raw.githubusercontent.com/dovespire/strapi-country-select/main/docs/screenshots/screenshot-1.png)
 
 Now You can create new records via the Admin panel, API or GraphQL.
 
-![strapi country select](./docs/screenshots/screenshot-2.png)
+![strapi country select](https://raw.githubusercontent.com/dovespire/strapi-country-select/main/docs/screenshots/screenshot-2.png)
 
 ## 👍 Contribute
 
@@ -50,4 +50,4 @@ If you want to say **Thank You** and/or support the active development of `Strap
 
 ## 🧾 License
 
-This plugin is licensed under the MIT License. See the [LICENSE](./LICENSE.md) file for more information.
+This plugin is licensed under the MIT License. See the [LICENSE](https://github.com/dovespire/strapi-country-select/blob/main/LICENSE) file for more information.
